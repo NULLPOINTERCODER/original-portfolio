@@ -52,7 +52,7 @@ export const PortfolioAIChatbot: React.FC = () => {
     return localStorage.getItem("vishal_ai_api_key") || "";
   });
   const [showKeyModal, setShowKeyModal] = useState(false);
-  const [keyInput, setKeyInput] = useState("");
+  const [keyInput, setKeyInput] = useState(() => localStorage.getItem("vishal_ai_api_key") || "");
   const [hasVoiceSupport, setHasVoiceSupport] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -359,7 +359,7 @@ export const PortfolioAIChatbot: React.FC = () => {
                   </div>
                   <p className="text-[11px] text-muted-foreground flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-                    Online · Voice & Text
+                    {apiKey ? "Gemini AI Active · Voice & Text" : "Portfolio AI · Voice & Text"}
                   </p>
                 </div>
               </div>
@@ -626,7 +626,7 @@ export const PortfolioAIChatbot: React.FC = () => {
 
               <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
                 By default, this chatbot uses a built-in zero-latency local engine with all of Vishal's portfolio details.
-                You can optionally paste a free Google Gemini API key below to unlock advanced conversational generative responses.
+                You can optionally paste a free Google Gemini API key below (or set <code className="text-primary">GEMINI_API_KEY</code> on Vercel) for open-ended generative AI answers.
               </p>
 
               <div className="space-y-3">
@@ -634,11 +634,11 @@ export const PortfolioAIChatbot: React.FC = () => {
                   type="password"
                   value={keyInput}
                   onChange={(e) => setKeyInput(e.target.value)}
-                  placeholder={apiKey ? "••••••••••••••••••••" : "Paste Gemini API Key (e.g. AIzaSy...)"}
+                  placeholder={apiKey ? "Gemini key saved (enter new key to replace)" : "Paste Gemini API Key (e.g. AIzaSy...)"}
                   className="w-full px-3.5 py-2.5 text-xs bg-card border border-border rounded-xl focus:outline-none focus:border-primary text-foreground"
                 />
 
-                <div className="flex items-center justify-between text-xs pt-2">
+                <div className="flex items-center justify-between text-xs pt-2 gap-2 flex-wrap">
                   <a
                     href="https://aistudio.google.com/app/apikey"
                     target="_blank"
@@ -650,6 +650,19 @@ export const PortfolioAIChatbot: React.FC = () => {
                   </a>
 
                   <div className="flex gap-2">
+                    {apiKey && (
+                      <button
+                        onClick={() => {
+                          localStorage.removeItem("vishal_ai_api_key");
+                          setApiKey("");
+                          setKeyInput("");
+                          setShowKeyModal(false);
+                        }}
+                        className="px-3 py-1.5 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs"
+                      >
+                        Clear Key
+                      </button>
+                    )}
                     <button
                       onClick={() => setShowKeyModal(false)}
                       className="px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:bg-card text-xs"
