@@ -16,23 +16,27 @@ Your goal is to answer questions from recruiters, fellow developers, and visitor
 Here is Vishal's verified information:
 - Name: ${personalInfo.name}
 - Role: ${personalInfo.role}
-- Education: ${personalInfo.education.degree} in ${personalInfo.education.field} at ${personalInfo.education.institution} (${personalInfo.education.semester}, CGPA: ${personalInfo.education.cgpa})
+- Education: ${personalInfo.education.degree} in ${personalInfo.education.field} at ${personalInfo.education.institution} (${personalInfo.education.period}, CGPA: ${personalInfo.education.cgpa}); Higher Secondary at ${personalInfo.education.higherSecondary.institution} (${personalInfo.education.higherSecondary.period}, ${personalInfo.education.higherSecondary.percentage})
+- Experience: ${personalInfo.experience.role} (${personalInfo.experience.organization}, ${personalInfo.experience.period}). ${personalInfo.experience.note}
 - Location: ${personalInfo.contact.location}
 - Email: ${personalInfo.contact.email}
-- WhatsApp/Phone: ${personalInfo.contact.phone}
 - LinkedIn: ${personalInfo.contact.linkedin}
 - GitHub: ${personalInfo.contact.github}
-- Instagram: ${personalInfo.contact.instagram}
+- LeetCode: ${personalInfo.contact.leetcode}
 - Resume Link: ${personalInfo.contact.resumeUrl}
-- Competitive Programming Stats: LeetCode Rating ${personalInfo.stats.leetcodeRating}, CodeChef Rating ${personalInfo.stats.codechefRating}, 450+ solved problems.
+- Coding Stats: 620+ LeetCode problems solved, LeetCode Rating ${personalInfo.stats.leetcodeRating}, CodeChef Rating ${personalInfo.stats.codechefRating}, Smart Interviews Score ${personalInfo.stats.smartInterviewsScore}.
 - Skills:
-  * Languages: ${personalInfo.skills.languages.join(", ")}
-  * Frameworks: ${personalInfo.skills.frameworks.join(", ")}
+  * Programming: ${personalInfo.skills.programming.join(", ")}
+  * AI/ML: ${personalInfo.skills.ai_ml.join(", ")}
+  * Generative AI: ${personalInfo.skills.generative_ai.join(", ")}
+  * Vector Search: ${personalInfo.skills.vector_search.join(", ")}
+  * Backend: ${personalInfo.skills.backend.join(", ")}
+  * Frontend: ${personalInfo.skills.frontend.join(", ")}
   * Databases: ${personalInfo.skills.databases.join(", ")}
   * Tools: ${personalInfo.skills.tools.join(", ")}
-  * AI/ML: ${personalInfo.skills.ai_ml.join(", ")}
+  * AI APIs: ${personalInfo.skills.ai_apis.join(", ")}
 - Key Projects:
-${personalInfo.projects.map((p, i) => `  ${i + 1}. ${p.title} (${p.date}): ${p.description} Tech Stack: ${p.techStack.join(", ")}. GitHub: ${p.github || "N/A"}`).join("\n")}
+${personalInfo.projects.map((p, i) => `  ${i + 1}. ${p.title}: ${p.description} Tech Stack: ${p.techStack.join(", ")}. GitHub: ${p.github || "N/A"}`).join("\n")}
 - Certifications:
 ${personalInfo.certifications.map((c) => `  * ${c.title} by ${c.issuer} (${c.date})`).join("\n")}
 - Achievements:
@@ -67,81 +71,90 @@ export const getLocalIntelligentResponse = (userInput: string): string => {
 
   // Who is / About
   if (query.includes("who") || query.includes("about") || query.includes("introduce") || query.includes("background")) {
-    return `Vishal Choudhary is a Full Stack Developer & ML Engineer pursuing B.Tech CSE at Parul Institute of Technology (CGPA: 8.45, 5th Sem). He has built full-stack applications with React, Node.js, and Django, and solved 450+ DSA problems (1720 LeetCode rating).`;
+    return `Vishal Choudhary is an AI/ML Engineer, Generative AI Developer, and Backend & Full-Stack Software Engineer pursuing B.Tech CSE at Parul University (2023–2027, CGPA: 8.38/10). He has solved 620+ LeetCode problems (1894 rating) and built projects across RAG, LLMs, ML, and full-stack web apps.`;
+  }
+
+  // Experience
+  if (query.includes("experience") || query.includes("intern")) {
+    return `Vishal works as a **Student Developer** on Independent Projects & Technical Development (2023 – Present), building AI/ML, GenAI (RAG, LLMs, vector DBs), and full-stack backend applications. He has not completed a formal internship yet.`;
   }
 
   // Projects
   if (query.includes("project") || query.includes("built") || query.includes("portfolio") || query.includes("app") || query.includes("work")) {
-    if (query.includes("crop") || query.includes("agriculture")) {
+    if (query.includes("video") || query.includes("videomind")) {
       const p = personalInfo.projects[0];
-      return `🌾 **${p.title}** (${p.date})\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[GitHub Repository](${p.github})`;
+      return `🎥 **${p.title}**\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[View Source Code](${p.github})`;
     }
     if (query.includes("movie") || query.includes("recommender")) {
       const p = personalInfo.projects[1];
-      return `🎬 **${p.title}** (${p.date})\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[GitHub Repository](${p.github})`;
+      return `🎬 **${p.title}**\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[View Source Code](${p.github})`;
     }
-    if (query.includes("wanderlust") || query.includes("airbnb") || query.includes("hotel")) {
+    if (query.includes("rag") || query.includes("ollama") || query.includes("chromadb")) {
       const p = personalInfo.projects[2];
-      return `🏡 **${p.title}** (${p.date})\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[Live Demo](${p.live}) | [GitHub](${p.github})`;
+      return `🧠 **${p.title}**\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[Explore Repositories](${p.github})`;
+    }
+    if (query.includes("localconnect") || query.includes("marketplace")) {
+      const p = personalInfo.projects[3];
+      return `📍 **${p.title}**\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[Live Demo](${p.live}) | [GitHub](${p.github})`;
     }
     if (query.includes("fraud") || query.includes("credit card")) {
       const p = personalInfo.projects[4];
-      return `🛡️ **${p.title}** (${p.date})\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[GitHub](${p.github})`;
+      return `🛡️ **${p.title}**\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[View Source Code](${p.github})`;
     }
-    if (query.includes("contract") || query.includes("labour") || query.includes("job")) {
-      const p = personalInfo.projects[3];
-      return `🔨 **${p.title}** (${p.date})\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[GitHub](${p.github})`;
-    }
-    if (query.includes("spam") || query.includes("mail")) {
+    if (query.includes("crop") || query.includes("agriculture")) {
       const p = personalInfo.projects[5];
-      return `📧 **${p.title}** (${p.date})\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[Live Demo](${p.live})`;
+      return `🌾 **${p.title}**\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[Live Demo](${p.live}) | [GitHub](${p.github})`;
+    }
+    if (query.includes("wanderlust") || query.includes("airbnb") || query.includes("accommodation")) {
+      const p = personalInfo.projects[6];
+      return `🏡 **${p.title}**\n${p.description}\n**Tech Stack:** ${p.techStack.join(", ")}\n[GitHub](${p.github})`;
     }
 
-    return `Vishal has developed several top-tier projects:\n• 🌾 **AI Crop Yield Prediction** (Django & ML)\n• 🎬 **Movie Recommender System** (Streamlit & TMDB API)\n• 🏡 **Wanderlust Airbnb Clone** (Full Stack MERN/EJS)\n• 🔨 **ContractConnect** (Hackathon location-based job portal)\n• 🛡️ **Credit Card Fraud Detection** (99.96% accuracy with SMOTE)\n• 📧 **Mail Spam Classifier** (NLP & TF-IDF)\n\nAsk me about any specific project for details!`;
+    return `Vishal's featured projects:\n• 🎥 **VideoMind** (Whisper, Sarvam AI, FFmpeg, Streamlit)\n• 🎬 **Movie Recommendation System** (Scikit-learn, TMDB API, ~4,800 records)\n• 🧠 **Local RAG Assistant** (FastAPI, ChromaDB, Ollama, Docker, RAGAS)\n• 📍 **LocalConnect** (Node.js, MongoDB, Passport.js)\n• 🛡️ **Credit Card Fraud Detection** (Random Forest & SMOTE · 99.96% accuracy)\n• 🌾 **Crop Yield Prediction & AI Advisory** (Django, Together AI)\n• 🏡 **Wanderlust** (Full-Stack Accommodation Listing Platform)\n\nAsk me about any specific project for details!`;
   }
 
   // Skills
   if (query.includes("skill") || query.includes("stack") || query.includes("language") || query.includes("tech") || query.includes("know") || query.includes("expert")) {
-    return `Here is a summary of Vishal's technical skillset:\n• **Languages:** ${personalInfo.skills.languages.join(", ")}\n• **Frameworks & Libs:** ${personalInfo.skills.frameworks.join(", ")}\n• **Databases:** ${personalInfo.skills.databases.join(", ")}\n• **AI/ML:** ${personalInfo.skills.ai_ml.join(", ")}\n• **Tools:** ${personalInfo.skills.tools.join(", ")}`;
+    return `Here is Vishal's categorized technical skillset:\n• **Programming:** ${personalInfo.skills.programming.join(", ")}\n• **AI/ML:** ${personalInfo.skills.ai_ml.join(", ")}\n• **Generative AI:** ${personalInfo.skills.generative_ai.join(", ")}\n• **Vector Search:** ${personalInfo.skills.vector_search.join(", ")}\n• **Backend:** ${personalInfo.skills.backend.join(", ")}\n• **Frontend:** ${personalInfo.skills.frontend.join(", ")}\n• **Databases & Tools:** ${[...personalInfo.skills.databases, ...personalInfo.skills.tools].join(", ")}\n• **AI APIs:** ${personalInfo.skills.ai_apis.join(", ")}`;
   }
 
   // Education / College / CGPA
   if (query.includes("education") || query.includes("college") || query.includes("university") || query.includes("cgpa") || query.includes("study") || query.includes("degree")) {
-    return `🎓 Vishal is currently studying **${personalInfo.education.degree} in ${personalInfo.education.field}** at **${personalInfo.education.institution}** (Currently in ${personalInfo.education.semester}) with an impressive **${personalInfo.education.cgpa} CGPA**.`;
+    return `🎓 Vishal is pursuing **${personalInfo.education.degree} in ${personalInfo.education.field}** at **${personalInfo.education.institution}** (${personalInfo.education.period}) with a current CGPA of **${personalInfo.education.cgpa}**. Previously, he completed Class XII at **${personalInfo.education.higherSecondary.institution}** (${personalInfo.education.higherSecondary.period}) with **${personalInfo.education.higherSecondary.percentage}**.`;
   }
 
   // Contact / Hire / Phone / Email
   if (query.includes("contact") || query.includes("email") || query.includes("phone") || query.includes("whatsapp") || query.includes("hire") || query.includes("reach") || query.includes("message")) {
-    return `📬 You can connect with Vishal directly:\n• **Email:** [${personalInfo.contact.email}](mailto:${personalInfo.contact.email})\n• **WhatsApp:** [Message on WhatsApp](https://wa.me/919142359287)\n• **LinkedIn:** [Vishal Choudhary](${personalInfo.contact.linkedin})\n• **Location:** ${personalInfo.contact.location}`;
+    return `📬 You can connect with Vishal directly:\n• **Email:** [${personalInfo.contact.email}](mailto:${personalInfo.contact.email})\n• **GitHub:** [NULLPOINTERCODER](${personalInfo.contact.github})\n• **LinkedIn:** [Vishal Choudhary](${personalInfo.contact.linkedin})\n• **LeetCode:** [vishal_patel1](${personalInfo.contact.leetcode})\n• **Location:** ${personalInfo.contact.location}`;
   }
 
   // LeetCode / Coding / DSA
   if (query.includes("leetcode") || query.includes("codechef") || query.includes("dsa") || query.includes("problem") || query.includes("rank") || query.includes("rating")) {
-    return `🏆 **Competitive Programming Highlights:**\n• **LeetCode Rating:** ${personalInfo.stats.leetcodeRating}\n• **CodeChef Rating:** ${personalInfo.stats.codechefRating}\n• **Total Problems Solved:** ${personalInfo.stats.problemsSolved} in Java & C++\n• Certified **Smart Coder (Silver)** by Smart Interviews.`;
+    return `🏆 **Coding Activity Highlights:**\n• **LeetCode:** ${personalInfo.stats.problemsSolved} (Rating: ${personalInfo.stats.leetcodeRating})\n• **CodeChef:** ${personalInfo.stats.codechefRating}\n• **Smart Interviews Score:** ${personalInfo.stats.smartInterviewsScore} (Silver to Diamond)`;
   }
 
   // Certifications
-  if (query.includes("certif") || query.includes("course") || query.includes("aws") || query.includes("ibm") || query.includes("udemy")) {
-    return `📜 **Key Certifications:**\n${personalInfo.certifications.map(c => `• **${c.title}** — *${c.issuer}* (${c.date})`).join("\n")}`;
+  if (query.includes("certif") || query.includes("course") || query.includes("nvidia") || query.includes("ibm")) {
+    return `📜 **Certifications:**\n${personalInfo.certifications.map(c => `• **${c.title}** — *${c.issuer}* (${c.date})`).join("\n")}`;
   }
 
   // Achievements
   if (query.includes("achieve") || query.includes("hackathon") || query.includes("award") || query.includes("win") || query.includes("prize")) {
-    return `🏅 **Major Achievements & Hackathons:**\n${personalInfo.achievements.map(a => `• **${a.title}** (${a.subtitle}) — ${a.description}`).join("\n")}`;
+    return `🏅 **Achievements:**\n${personalInfo.achievements.map(a => `• **${a.title}** (${a.subtitle}) — ${a.description}`).join("\n")}`;
   }
 
   // Resume / CV
   if (query.includes("resume") || query.includes("cv") || query.includes("download")) {
-    return `📄 You can view and download Vishal's updated resume here: [Download Resume](${personalInfo.contact.resumeUrl})`;
+    return `📄 You can view Vishal's resume here: [Download Resume](${personalInfo.contact.resumeUrl})`;
   }
 
   // Location
   if (query.includes("location") || query.includes("where") || query.includes("city") || query.includes("live") || query.includes("based")) {
-    return `📍 Vishal is based in **${personalInfo.contact.location}**. He is open to remote roles as well as relocation opportunities!`;
+    return `📍 Vishal is based in **${personalInfo.contact.location}**.`;
   }
 
   // Fallback smart response
-  return `Vishal Choudhary is a Full Stack Developer & ML Engineer with experience in React, Node.js, Django, Machine Learning, and strong DSA fundamentals (450+ solved problems, 1720 LeetCode rating).\n\nFeel free to ask about his **projects**, **skills**, **certifications**, **hackathons**, or how to **contact** him!`;
+  return `Vishal Choudhary is an AI/ML Engineer, Generative AI Developer, and Backend & Full-Stack Software Engineer at Parul University (8.38/10 CGPA, 620+ LeetCode problems solved).\n\nFeel free to ask about his **projects**, **skills**, **education**, **achievements**, **experience**, or how to **contact** him!`;
 };
 
 // Generative API integration (Gemini) with automatic local fallback

@@ -6,32 +6,43 @@ export interface PersonalInfo {
     degree: string;
     field: string;
     institution: string;
-    semester: string;
+    period: string;
     cgpa: string;
     location: string;
+    higherSecondary: {
+      institution: string;
+      period: string;
+      percentage: string;
+    };
   };
   contact: {
     email: string;
     whatsapp: string;
     phone: string;
     location: string;
-    instagram: string;
     linkedin: string;
     github: string;
+    leetcode: string;
+    portfolio: string;
     resumeUrl: string;
   };
   stats: {
     leetcodeRating: string;
     codechefRating: string;
+    smartInterviewsScore: string;
     problemsSolved: string;
     cgpa: string;
   };
   skills: {
-    languages: string[];
-    frameworks: string[];
+    programming: string[];
+    ai_ml: string[];
+    generative_ai: string[];
+    vector_search: string[];
+    backend: string[];
+    frontend: string[];
     databases: string[];
     tools: string[];
-    ai_ml: string[];
+    ai_apis: string[];
   };
   projects: Array<{
     title: string;
@@ -39,7 +50,6 @@ export interface PersonalInfo {
     techStack: string[];
     github?: string;
     live?: string;
-    date: string;
     highlights: string;
   }>;
   certifications: Array<{
@@ -56,6 +66,13 @@ export interface PersonalInfo {
     date: string;
     tag: string;
   }>;
+  experience: {
+    role: string;
+    organization: string;
+    period: string;
+    bullets: string[];
+    note: string;
+  };
   bio: string;
   faqs: Array<{
     questions: string[];
@@ -65,206 +82,225 @@ export interface PersonalInfo {
 
 export const personalInfo: PersonalInfo = {
   name: "Vishal Choudhary",
-  role: "Full Stack Developer & Machine Learning Engineer",
+  role: "AI/ML Engineer | Generative AI Developer | Backend & Full-Stack Software Engineer",
   taglines: [
-    "Full Stack Developer",
-    "UI/UX Designer",
-    "Frontend Specialist",
-    "Backend Engineer",
-    "Problem Solver",
-    "ML Engineer",
-    "Tech Enthusiast"
+    "AI/ML Engineer",
+    "Generative AI Developer",
+    "Backend & Full-Stack Software Engineer",
+    "Software Engineer",
+    "LLM & RAG Systems Builder",
   ],
   education: {
-    degree: "B.Tech",
-    field: "Computer Science and Engineering (CSE)",
-    institution: "Parul Institute of Technology, Parul University",
-    semester: "5th Semester",
-    cgpa: "8.45",
-    location: "Vadodara, Gujarat, India"
+    degree: "Bachelor of Technology (B.Tech)",
+    field: "Computer Science and Engineering (CSE_CORE)",
+    institution: "Parul University",
+    period: "2023–2027",
+    cgpa: "8.38/10",
+    location: "Vadodara, Gujarat, India",
+    higherSecondary: {
+      institution: "ANS College",
+      period: "2020–2022",
+      percentage: "83%",
+    },
   },
   contact: {
     email: "vpatel914235@gmail.com",
     whatsapp: "+91 9142359287",
     phone: "+91 9142359287",
     location: "Vadodara, Gujarat, India",
-    instagram: "https://www.instagram.com/i_m_v_patel?utm_source=qr&igsh=MXRncjQzbGh2Nmsydw==",
-    linkedin: "https://www.linkedin.com/in/vishal-choudhary-45a931344",
+    linkedin: "https://www.linkedin.com/in/vishal-choudhary-45a931344/",
     github: "https://github.com/NULLPOINTERCODER",
-    resumeUrl: "https://drive.google.com/file/d/16ptIYRLHJXm-wGDxf9CepucBl5ZaHYJG/view?usp=drivesdk"
+    leetcode: "https://leetcode.com/u/vishal_patel1/",
+    portfolio: "https://original-portfolio-rouge.vercel.app/",
+    resumeUrl: "https://drive.google.com/file/d/16ptIYRLHJXm-wGDxf9CepucBl5ZaHYJG/view?usp=drivesdk",
   },
   stats: {
-    leetcodeRating: "1720",
-    codechefRating: "1177",
-    problemsSolved: "450+",
-    cgpa: "8.45"
+    leetcodeRating: "1894",
+    codechefRating: "1241 (1 Star)",
+    smartInterviewsScore: "1646",
+    problemsSolved: "620+ on LeetCode",
+    cgpa: "8.38/10",
   },
   skills: {
-    languages: ["Java", "Python", "C/C++", "JavaScript", "Kotlin"],
-    frameworks: ["React", "Node.js", "Express.js", "Django", "Flask", "Streamlit"],
-    databases: ["MySQL", "MongoDB", "PostgreSQL", "SQLite"],
-    tools: ["Git", "GitHub", "Docker", "AWS", "Linux", "VS Code", "Android Studio", "IntelliJ", "Jupyter"],
-    ai_ml: ["Scikit-Learn", "TensorFlow", "OpenCV", "NumPy", "Pandas", "NLP", "TF-IDF", "Machine Learning"]
+    programming: ["Java", "Python", "C++", "JavaScript", "SQL"],
+    ai_ml: ["Scikit-learn", "Pandas", "NumPy", "OpenCV", "NLP", "SMOTE", "Feature Engineering"],
+    generative_ai: ["LLMs", "RAG", "AI Agents", "Prompt Engineering", "LangChain", "LangGraph", "MCP"],
+    vector_search: ["ChromaDB", "Embeddings", "Semantic Search", "Hybrid Retrieval", "Reranking"],
+    backend: ["FastAPI", "Flask", "Django", "Node.js", "Express.js", "REST APIs"],
+    frontend: ["HTML", "CSS", "JavaScript", "EJS", "Streamlit"],
+    databases: ["MongoDB", "MySQL"],
+    tools: ["Git", "GitHub", "Docker", "Postman", "FFmpeg", "Ollama"],
+    ai_apis: ["OpenAI API", "Gemini API", "Together AI", "Sarvam AI"],
   },
   projects: [
     {
-      title: "AI-Powered Crop Yield Prediction",
-      description: "Developed an AI-powered Django web platform for crop yield prediction using real-world agricultural datasets. Implemented regression and ensemble machine learning models to analyze soil, rainfall, and climatic factors.",
-      techStack: ["Python", "Django", "HTML/CSS", "JavaScript", "Scikit-learn", "Pandas", "NumPy", "Matplotlib"],
+      title: "VideoMind – AI-Powered Video Assessment & Summarization",
+      description:
+        "An AI-powered video analysis platform that converts lengthy videos into meaningful, structured insights with YouTube/local video processing, English (Whisper) and Hindi (Sarvam AI) transcription, 10-minute chunk processing, and decision/action-item extraction.",
+      techStack: ["Python", "Streamlit", "Whisper", "Sarvam AI", "FFmpeg", "Pydub", "yt-dlp"],
+      github: "https://github.com/NULLPOINTERCODER/AI_POWERED_VIDEO_SUMMARY_EXPLAINER",
+      highlights: "Bilingual Whisper + Sarvam AI video summarization and action-item extraction.",
+    },
+    {
+      title: "Movie Recommendation System",
+      description:
+        "A content-based movie recommendation engine built on ~4,800 cleaned movie records using CountVectorizer, cosine similarity, TMDB API integration with parallel ThreadPoolExecutor requests and caching, and an interactive glassmorphism Streamlit interface.",
+      techStack: ["Python", "Streamlit", "Scikit-learn", "Pandas", "TMDB API"],
+      github: "https://github.com/NULLPOINTERCODER/Movies-recommeneded-system",
+      highlights: "Content-based recommender over ~4,800 records with parallel TMDB API integration.",
+    },
+    {
+      title: "Local RAG Assistant",
+      description:
+        "A locally running AI assistant using Retrieval-Augmented Generation with Ollama local LLM inference, ChromaDB vector storage, FastAPI backend, Streamlit frontend, Docker setup, and RAGAS evaluation.",
+      techStack: ["Python", "FastAPI", "Streamlit", "ChromaDB", "Ollama", "Docker", "RAGAS"],
+      github: "https://github.com/NULLPOINTERCODER",
+      highlights: "End-to-end local RAG pipeline evaluated with RAGAS and containerized with Docker.",
+    },
+    {
+      title: "LocalConnect – Hyperlocal Marketplace",
+      description:
+        "A full-stack hyperlocal marketplace with Passport.js authentication, product listing management, MongoDB, Multer + Cloudinary image uploads, Joi validation, location/distance functionality, and EJS rendering.",
+      techStack: ["Node.js", "Express.js", "MongoDB", "Mongoose", "EJS", "Passport.js", "Cloudinary"],
+      github: "https://github.com/NULLPOINTERCODER",
+      live: "https://localconnect-mern.onrender.com",
+      highlights: "Deployed full-stack location-based marketplace.",
+    },
+    {
+      title: "Credit Card Fraud Detection",
+      description:
+        "A machine learning fraud detection app using SMOTE class balancing, Random Forest, RandomizedSearchCV hyperparameter tuning, and Streamlit interface achieving 99.96% accuracy, 94.1% precision, and 0.9545 ROC-AUC.",
+      techStack: ["Python", "Scikit-learn", "Random Forest", "SMOTE", "Streamlit"],
+      github: "https://github.com/NULLPOINTERCODER/creadit-card-fraud-detection-system",
+      highlights: "99.96% accuracy, 94.1% precision, and 0.9545 ROC-AUC on imbalanced transactions.",
+    },
+    {
+      title: "Crop Yield Prediction & AI Advisory",
+      description:
+        "An agriculture-focused ML application predicting district-based crop yield using Random Forest and providing Mistral/Mixtral AI recommendations via Together AI, Weather API, Haversine distance, and Twilio.",
+      techStack: ["Python", "Django", "Scikit-learn", "Together AI", "Weather API", "Twilio"],
       github: "https://github.com/NULLPOINTERCODER/Crop_Yield",
-      date: "Sep – Oct 2025",
-      highlights: "Trained regression and ensemble ML models to analyze soil, rainfall, and climate parameters to predict accurate crop yields."
+      live: "https://crop-yeild-prediction-main-xrn7-kappa.vercel.app",
+      highlights: "Live Django ML crop yield predictor with AI agricultural advisory.",
     },
     {
-      title: "Movie Recommender System",
-      description: "Built a content-based movie recommendation system using cosine similarity on preprocessed datasets with an interactive Streamlit interface and TMDB API integration.",
-      techStack: ["Python", "Streamlit", "Machine Learning", "Pandas", "NumPy", "Pickle", "TMDB API"],
-      github: "https://github.com/NULLPOINTERCODER/movie-recommened",
-      date: "Jan 2026",
-      highlights: "Employs Cosine Similarity & TMDB API with Pickle caching for fast, accurate movie recommendations."
+      title: "Wanderlust – Full-Stack Accommodation Listing Platform",
+      description:
+        "Airbnb-inspired accommodation listing platform built with Node.js, Express.js, MongoDB, EJS, Passport.js, Multer, and Cloudinary.",
+      techStack: ["Node.js", "Express.js", "MongoDB", "EJS", "Passport.js", "Multer", "Cloudinary"],
+      github: "https://github.com/NULLPOINTERCODER",
+      highlights: "Full-stack accommodation listing CRUD with auth and cloud image uploads.",
     },
-    {
-      title: "Wanderlust – Airbnb Clone",
-      description: "Full-stack Airbnb-inspired web application with user authentication (Passport.js), Cloudinary image uploads, and full CRUD operations for property listings & bookings.",
-      techStack: ["Node.js", "Express.js", "MongoDB", "Mongoose", "EJS", "Passport.js", "Multer", "Cloudinary"],
-      github: "https://github.com/NULLPOINTERCODER/local-connect.git",
-      live: "https://local-connect-blue.vercel.app/",
-      date: "2025",
-      highlights: "Responsive full-stack Airbnb clone with secure authentication, property listing management, reviews, and cloud media storage."
-    },
-    {
-      title: "ContractConnect – Labour Job Platform",
-      description: "Built during the Trojan_Coders Hackathon. A platform connecting daily wage labourers with employers across India via location-based matching with AI matching and SMS/IVR accessibility.",
-      techStack: ["React", "Next.js", "Node.js", "Express", "Flask", "PostgreSQL", "MongoDB"],
-      github: "https://github.com/NULLPOINTERCODER/contractconnect.git",
-      date: "Hackathon 2025",
-      highlights: "Location-based job matching designed for grassroots workers with multilingual and SMS/IVR capability."
-    },
-    {
-      title: "Credit Card Fraud Detection System",
-      description: "Fraud detection system built using Random Forest and SMOTE handling class imbalance on transactions. Achieved ~99.96% accuracy and ~0.9545 ROC-AUC.",
-      techStack: ["Python", "Scikit-learn", "Pandas", "NumPy", "SMOTE", "Random Forest", "Pickle"],
-      github: "https://github.com/NULLPOINTERCODER/creadit-card-fraud-detection-system.git",
-      date: "2025",
-      highlights: "Solves extreme class imbalance with SMOTE, achieving 99.96% accuracy and 0.9545 ROC-AUC score."
-    },
-    {
-      title: "Mail Spam Detection System",
-      description: "Interactive machine learning web application that classifies emails as spam or ham using NLP preprocessing and TF-IDF vectorization.",
-      techStack: ["Python", "Scikit-learn", "NLP", "TF-IDF", "Pandas", "NumPy", "Streamlit"],
-      github: "https://github.com/NULLPOINTERCODER/Mail-spam-classifier.git",
-      live: "https://mail-spam-classifier.vercel.app",
-      date: "2025",
-      highlights: "Real-time email spam detection deployed live on Streamlit/Vercel."
-    }
   ],
   certifications: [
+    {
+      title: "Retrieval-Augmented Generation (RAG) Project",
+      issuer: "NVIDIA",
+      date: "Verified",
+      description: "Certification focused on building Retrieval-Augmented Generation pipelines.",
+    },
     {
       title: "Building Agentic AI Applications with Large Language Models",
       issuer: "NVIDIA",
       date: "Sep 2026",
-      description: "Certificate of Competency awarded by Howard Wright (Vice President, NVIDIA) for demonstrating competence in building autonomous Agentic AI applications using LLMs.",
-      link: "https://learn.nvidia.com/certificates?id=kiP-BDBuSaye11OPrF4KWg"
+      description: "AI Agent Certification for autonomous LLM applications.",
+      link: "https://learn.nvidia.com/certificates?id=kiP-BDBuSaye11OPrF4KWg",
     },
     {
-      title: "Machine Learning, Data Science, DL and NLP",
-      issuer: "Udemy",
-      date: "Jan 2026",
-      description: "Supervised and unsupervised learning, deep learning, NLP, and practical machine learning in Python.",
-      link: "https://udemy-certificate.s3.amazonaws.com/pdf/UC-137dd086-3706-4288-bc0f-da0dd56be077.pdf"
-    },
-    {
-      title: "AWS Academy Cloud Foundations Graduate",
-      issuer: "AWS Academy",
-      date: "Aug 2025",
-      description: "Foundational understanding of AWS Cloud architecture, services, security, and cloud computing fundamentals.",
-      link: "https://www.credly.com/badges/206b6097-886d-48f8-9f1a-985c39553f4d/public_url"
-    },
-    {
-      title: "Smart Coder – Silver Certificate",
-      issuer: "Smart Interviews",
+      title: "Fundamentals of Machine Learning / AI Fundamentals",
+      issuer: "IBM",
       date: "July 2025",
-      description: "Recognition for excellence in problem-solving and Data Structures & Algorithms.",
-      link: "https://smartinterviews.in/certificate/6e9216cb"
+      description: "Core machine learning and AI fundamentals.",
+      link: "https://www.credly.com/badges/44c97203-a982-4477-939f-0de130ae29ed/public_url",
     },
-    {
-      title: "Artificial Intelligence Fundamentals",
-      issuer: "IBM SkillsBuilder",
-      date: "July 2025",
-      description: "AI concepts, algorithms, and practical applications in real-world scenarios.",
-      link: "https://www.credly.com/badges/44c97203-a982-4477-939f-0de130ae29ed/public_url"
-    },
-    {
-      title: "Computer Networks And Internet Protocol",
-      issuer: "NPTEL",
-      date: "July 2025",
-      description: "In-depth understanding of computer networks, OSI models, and IP protocols."
-    }
   ],
   achievements: [
     {
-      title: "Smart India Hackathon (SIH) 2025",
-      subtitle: "Institute-level Qualifier",
-      description: "Qualified at the institute level at Parul Institute of Technology, competing against top engineering teams.",
-      date: "Sep 2025",
-      tag: "Hackathon"
+      title: "Smart India Hackathon 2025",
+      subtitle: "Institute-Level Qualifier · Team Leader",
+      description:
+        "Qualified at the institute level at Parul University. Worked as team leader and contributed to the Machine Learning component.",
+      date: "2025",
+      tag: "Hackathon",
     },
     {
-      title: "Ignita Startup Fest 2025",
-      subtitle: "Top 25 Startup Pitcher",
-      description: "Recognized among Top 25 Startup Pitchers for entrepreneurial innovation and pitching to industry investors.",
-      date: "Sep 2025",
-      tag: "Startup"
+      title: "PU Code Hackathon 2.0",
+      subtitle: "Grand Finale",
+      description: "Reached the Grand Finale in January 2025.",
+      date: "Jan 2025",
+      tag: "Hackathon",
     },
     {
-      title: "PU Code Hackathon 2.0 & 3.0",
-      subtitle: "Grand Finale Qualifier",
-      description: "Selected for Grand Finale in both editions 2.0 and 3.0, proving time-pressured coding and problem solving expertise.",
-      date: "Jan 2025 & Jan 2026",
-      tag: "Hackathon"
-    }
+      title: "Ignita Startup Pitch",
+      subtitle: "Top 25 Startup Pitchers",
+      description: "Recognized among the Top 25 Startup Pitchers.",
+      date: "2025",
+      tag: "Startup Pitch",
+    },
+    {
+      title: "Smart Coder",
+      subtitle: "Silver to Diamond",
+      description: "Progressed through Silver to Diamond levels.",
+      date: "DSA",
+      tag: "Coding",
+    },
+    {
+      title: "NPTEL",
+      subtitle: "Computer Networks",
+      description: "Computer Networks coursework.",
+      date: "Coursework",
+      tag: "Academic",
+    },
   ],
-  bio: "I am Vishal Choudhary, a 5th-semester B.Tech Computer Science student at Parul Institute of Technology with an 8.45 CGPA. I specialize in Full Stack Web Development (React, Node.js, Express, Django, Flask) and Machine Learning. I am also an avid competitive programmer with 450+ solved problems across LeetCode (1720 rating) and CodeChef (1177 rating).",
+  experience: {
+    role: "Student Developer",
+    organization: "Independent Projects & Technical Development",
+    period: "2023 – Present",
+    bullets: [
+      "Designed and developed AI/ML and full-stack applications.",
+      "Implemented machine learning models and recommendation systems.",
+      "Built GenAI applications using RAG, LLMs, and vector databases.",
+      "Developed backend APIs and integrated external AI services.",
+      "Practiced software engineering and DSA through personal projects and coding challenges.",
+    ],
+    note: "Academic and independent project experience; not formal employment or internship experience.",
+  },
+  bio: "I am Vishal Choudhary, a Computer Science and Engineering undergraduate at Parul University (2023–2027, CGPA: 8.38/10) specializing in AI/ML, Generative AI (RAG, LLMs, AI Agents, MCP), and Backend & Full-Stack Software Engineering. I have solved 620+ problems on LeetCode (1894 rating) and built 6+ AI and web projects.",
   faqs: [
     {
       questions: ["who are you", "who is vishal", "tell me about yourself", "introduce yourself", "about"],
-      answer: "Hi there! 👋 I am Vishal Choudhary's AI portfolio assistant. Vishal is a passionate Full Stack Developer and Machine Learning Engineer currently pursuing his B.Tech in CSE at Parul Institute of Technology (8.45 CGPA). He builds high-performance web apps, solves complex DSA problems (450+ solved, 1720 LeetCode rating), and develops intelligent ML solutions!"
+      answer:
+        "Hi! I am Vishal Choudhary's AI assistant. Vishal is an AI/ML Engineer, Generative AI Developer, and Backend & Full-Stack Software Engineer pursuing B.Tech CSE at Parul University (2023–2027, CGPA: 8.38/10). He has solved 620+ LeetCode problems and built projects like VideoMind, Movie Recommendation System, and Local RAG Assistant.",
+    },
+    {
+      questions: ["experience", "internship", "work experience", "job history"],
+      answer:
+        "Vishal is currently a **Student Developer (2023 – Present)** focused on Independent Projects & Technical Development — building AI/ML, RAG, LLM, and full-stack applications and practicing DSA (620+ LeetCode problems). He has not completed a formal internship yet.",
     },
     {
       questions: ["skills", "tech stack", "technologies", "what do you know", "programming languages"],
-      answer: "Vishal's tech stack includes:\n• **Languages:** Java, Python, C/C++, JavaScript, Kotlin\n• **Frontend & Backend:** React, Node.js, Express.js, Django, Flask, Streamlit\n• **Databases:** MySQL, MongoDB, PostgreSQL, SQLite\n• **AI/ML:** Scikit-Learn, TensorFlow, OpenCV, NumPy, Pandas, NLP\n• **Tools:** Git/GitHub, Docker, AWS Cloud, Linux, VS Code"
+      answer:
+        "Vishal's skills span 9 core areas:\n• **Programming:** Java, Python, C++, JavaScript, SQL\n• **AI/ML:** Scikit-learn, Pandas, NumPy, OpenCV, NLP, SMOTE, Feature Engineering\n• **Generative AI:** LLMs, RAG, AI Agents, Prompt Engineering, LangChain, LangGraph, MCP\n• **Vector Search:** ChromaDB, Embeddings, Semantic Search, Hybrid Retrieval, Reranking\n• **Backend:** FastAPI, Flask, Django, Node.js, Express.js, REST APIs\n• **Frontend & DBs:** HTML, CSS, JavaScript, EJS, Streamlit, MongoDB, MySQL\n• **Tools & AI APIs:** Git, GitHub, Docker, Postman, FFmpeg, Ollama, OpenAI, Gemini, Together AI, Sarvam AI",
     },
     {
       questions: ["projects", "what have you built", "portfolio projects", "work"],
-      answer: "Here are some of Vishal's key projects:\n1. **AI-Powered Crop Yield Prediction**: ML platform using Django & ensemble models.\n2. **Movie Recommender System**: Content-based recommendation with Streamlit & TMDB API.\n3. **Wanderlust (Airbnb Clone)**: Full-stack MERN/EJS property booking app with live demo.\n4. **ContractConnect**: Hackathon-winning daily wage labour job platform with location matching.\n5. **Credit Card Fraud Detection**: 99.96% accuracy fraud detection using Random Forest & SMOTE.\n6. **Mail Spam Classifier**: NLP spam detection web app."
+      answer:
+        "Vishal's featured projects (prioritizing AI & GenAI):\n1. **VideoMind** – AI-Powered Video Assessment & Summarization (Whisper, Sarvam AI, FFmpeg, Streamlit)\n2. **Movie Recommendation System** – Content-based recommender (~4,800 records, TMDB API)\n3. **Local RAG Assistant** – FastAPI, Streamlit, ChromaDB, Ollama, Docker, RAGAS\n4. **LocalConnect** – Hyperlocal Marketplace (Node.js, MongoDB, Passport.js)\n5. **Credit Card Fraud Detection** – Random Forest & SMOTE (99.96% accuracy, 0.9545 ROC-AUC)\n6. **Crop Yield Prediction & AI Advisory** – Django, Scikit-learn, Together AI\n7. **Wanderlust** – Full-Stack Accommodation Listing Platform",
     },
     {
       questions: ["contact", "email", "phone", "whatsapp", "hire", "reach you", "touch"],
-      answer: "You can easily reach Vishal through:\n• **Email:** vpatel914235@gmail.com\n• **WhatsApp / Call:** +91 9142359287\n• **LinkedIn:** linkedin.com/in/vishal-choudhary-45a931344\n• **Instagram:** @i_m_v_patel\n• Or drop a message directly using the contact form on this website!"
-    },
-    {
-      questions: ["resume", "cv", "download resume", "download cv"],
-      answer: "You can view and download Vishal's CV directly from this link: [Download Vishal's CV](https://drive.google.com/file/d/16ptIYRLHJXm-wGDxf9CepucBl5ZaHYJG/view?usp=drivesdk)"
+      answer:
+        "You can reach Vishal at:\n• **Email:** vpatel914235@gmail.com\n• **GitHub:** github.com/NULLPOINTERCODER\n• **LinkedIn:** linkedin.com/in/vishal-choudhary-45a931344/\n• **LeetCode:** leetcode.com/u/vishal_patel1/\n• Or use the contact form on this page!",
     },
     {
       questions: ["education", "college", "university", "degree", "cgpa", "marks"],
-      answer: "Vishal is pursuing his **B.Tech in Computer Science and Engineering** at Parul Institute of Technology (Parul University), currently in his 5th semester maintaining an impressive **8.45 CGPA**."
+      answer:
+        "Vishal is pursuing **B.Tech in Computer Science and Engineering (CSE_CORE)** at **Parul University** (2023–2027) with a current CGPA of **8.38/10**. Earlier, he completed Higher Secondary Education (Class XII) at **ANS College** (2020–2022) with **83%**.",
     },
     {
       questions: ["leetcode", "codechef", "dsa", "competitive programming", "rating", "problems"],
-      answer: "Vishal has a strong passion for competitive programming and DSA in Java and C++:\n• **LeetCode Rating:** 1720\n• **CodeChef Rating:** 1177\n• **Problems Solved:** 450+ problems solved across various coding platforms\n• **Smart Coder Silver Certificate** from Smart Interviews"
+      answer:
+        "Vishal's coding activity highlights:\n• **LeetCode:** 620+ problems solved · Rating: 1894\n• **CodeChef:** Rating 1241 (1 Star)\n• **Smart Interviews:** Score 1646 (Smart Coder Silver to Diamond)",
     },
-    {
-      questions: ["certifications", "certificates", "courses", "nvidia"],
-      answer: "Vishal holds several top industry certifications:\n• **Building Agentic AI Applications with LLMs** (NVIDIA - Sep 2026)\n• **Machine Learning, Data Science, DL and NLP** (Udemy - Jan 2026)\n• **AWS Academy Cloud Foundations Graduate** (AWS / Credly - Aug 2025)\n• **Smart Coder – Silver Certificate** (Smart Interviews - July 2025)\n• **Artificial Intelligence Fundamentals** (IBM SkillsBuilder - July 2025)\n• **Computer Networks and IP** (NPTEL - July 2025)"
-    },
-    {
-      questions: ["achievements", "hackathons", "awards", "recognition"],
-      answer: "Key achievements include:\n• 🏆 **Smart India Hackathon (SIH) 2025** — Institute-level Qualifier\n• 🚀 **Ignita Startup Fest 2025** — Top 25 Startup Pitcher\n• ⚡ **PU Code Hackathon 2.0 & 3.0** — Grand Finale Qualifier in both editions"
-    },
-    {
-      questions: ["available", "freelance", "job", "internship", "hire you", "looking for work"],
-      answer: "Yes! Vishal is currently open to full-time roles, internships, and freelance projects in Full Stack Web Development, Backend Engineering, and AI/ML applications. Feel free to contact him at vpatel914235@gmail.com or on WhatsApp at +91 9142359287."
-    }
-  ]
+  ],
 };

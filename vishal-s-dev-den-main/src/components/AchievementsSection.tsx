@@ -1,13 +1,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Trophy, Star, Rocket, Zap } from "lucide-react";
+import { Trophy, Star, Rocket, Zap, Award, BookOpen } from "lucide-react";
 
 const achievements = [
   {
-    title: "Smart India Hackathon (SIH) 2025",
-    subtitle: "Institute-level Qualifier",
-    description: "Parul Institute of Technology — Qualified at the institute level, competing against top teams to solve national-level problem statements.",
-    date: "Sep 2025",
+    title: "Smart India Hackathon 2025",
+    subtitle: "Institute-Level Qualifier · Team Leader",
+    description:
+      "Qualified at the institute level at Parul University. Worked as team leader and contributed to the Machine Learning component.",
+    date: "2025",
     emoji: "🏆",
     icon: <Trophy size={22} />,
     gradient: "from-yellow-500/20 to-amber-800/10",
@@ -17,23 +18,10 @@ const achievements = [
     tag: "Hackathon",
   },
   {
-    title: "Ignita Startup Fest 2025",
-    subtitle: "Top 25 Startup Pitcher",
-    description: "Recognized among the Top 25 Startup Pitchers for innovation, entrepreneurial excellence, and presenting a compelling business idea to industry experts.",
-    date: "Sep 2025",
-    emoji: "🚀",
-    icon: <Rocket size={22} />,
-    gradient: "from-pink-500/20 to-rose-800/10",
-    glow: "rgba(236,72,153,0.3)",
-    border: "border-pink-500/30",
-    badge: "#EC4899",
-    tag: "Startup",
-  },
-  {
-    title: "PU Code Hackathon 2.0 & 3.0",
-    subtitle: "Grand Finale Qualifier",
-    description: "Selected for the Grand Finale in both editions of the PU Code Hackathon, showcasing strong problem-solving and coding abilities under time pressure.",
-    date: "Jan 2025 & Jan 2026",
+    title: "PU Code Hackathon 2.0",
+    subtitle: "Grand Finale",
+    description: "Reached the Grand Finale in January 2025.",
+    date: "Jan 2025",
     emoji: "⚡",
     icon: <Zap size={22} />,
     gradient: "from-violet-500/20 to-purple-800/10",
@@ -41,6 +29,45 @@ const achievements = [
     border: "border-violet-500/30",
     badge: "#8B5CF6",
     tag: "Hackathon",
+  },
+  {
+    title: "Ignita Startup Pitch",
+    subtitle: "Top 25 Startup Pitchers",
+    description: "Recognized among the Top 25 Startup Pitchers.",
+    date: "2025",
+    emoji: "🚀",
+    icon: <Rocket size={22} />,
+    gradient: "from-pink-500/20 to-rose-800/10",
+    glow: "rgba(236,72,153,0.3)",
+    border: "border-pink-500/30",
+    badge: "#EC4899",
+    tag: "Startup Pitch",
+  },
+  {
+    title: "Smart Coder",
+    subtitle: "Silver to Diamond Progression",
+    description: "Progressed through Silver to Diamond levels.",
+    date: "DSA & Coding",
+    emoji: "💎",
+    icon: <Award size={22} />,
+    gradient: "from-cyan-500/20 to-blue-800/10",
+    glow: "rgba(6,182,212,0.3)",
+    border: "border-cyan-500/30",
+    badge: "#06B6D4",
+    tag: "Coding",
+  },
+  {
+    title: "NPTEL",
+    subtitle: "Computer Networks",
+    description: "Computer Networks coursework.",
+    date: "Coursework",
+    emoji: "🌐",
+    icon: <BookOpen size={22} />,
+    gradient: "from-emerald-500/20 to-green-800/10",
+    glow: "rgba(16,185,129,0.3)",
+    border: "border-emerald-500/30",
+    badge: "#10B981",
+    tag: "Academic",
   },
 ];
 
@@ -71,7 +98,7 @@ const AchievementsSection = () => {
           </motion.div>
           <h2 className="section-title">Achievements</h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Hackathons and Recognitions
+            Hackathons, startup pitches, coding milestones, and coursework
           </p>
         </motion.div>
 
@@ -80,7 +107,7 @@ const AchievementsSection = () => {
           {/* Vertical timeline line */}
           <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent pointer-events-none" />
 
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-10">
             {achievements.map((achievement, index) => {
               const isLeft = index % 2 === 0;
 
@@ -89,7 +116,7 @@ const AchievementsSection = () => {
                   key={achievement.title}
                   initial={{ opacity: 0, x: isLeft ? -60 : 60 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.6, delay: index * 0.18 }}
+                  transition={{ duration: 0.6, delay: index * 0.14 }}
                   className={`relative flex flex-col md:flex-row items-start md:items-center gap-6 ${
                     isLeft ? "md:flex-row" : "md:flex-row-reverse"
                   }`}
@@ -97,7 +124,7 @@ const AchievementsSection = () => {
                   {/* Timeline dot */}
                   <motion.div
                     animate={{ scale: [1, 1.3, 1] }}
-                    transition={{ duration: 2, repeat: Infinity, delay: index * 0.4 }}
+                    transition={{ duration: 2, repeat: Infinity, delay: index * 0.35 }}
                     className="absolute left-8 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 border-background z-10"
                     style={{ backgroundColor: achievement.badge, boxShadow: `0 0 12px ${achievement.glow}` }}
                   />
@@ -115,10 +142,10 @@ const AchievementsSection = () => {
                   </div>
 
                   {/* Card */}
-                  <div className={`md:w-[calc(50%-2rem)] ${isLeft ? "md:pl-8" : "md:pr-8"} pl-16 md:pl-8`}>
+                  <div className={`w-full md:w-[calc(50%-2rem)] ${isLeft ? "md:pl-8" : "md:pr-8"} pl-16 md:pl-8`}>
                     <motion.div
                       whileHover={{ y: -6, scale: 1.01 }}
-                      className={`relative rounded-2xl border ${achievement.border} overflow-hidden group`}
+                      className={`relative rounded-2xl border ${achievement.border} glass-card overflow-hidden group`}
                       style={{ transition: "box-shadow 0.3s ease" }}
                       onMouseEnter={(e) => {
                         (e.currentTarget as HTMLElement).style.boxShadow = `0 0 40px ${achievement.glow}, 0 8px 30px rgba(0,0,0,0.3)`;
@@ -168,7 +195,7 @@ const AchievementsSection = () => {
                           </div>
                         </div>
 
-                        <p className="text-muted-foreground text-sm leading-relaxed ml-13">
+                        <p className="text-muted-foreground text-sm leading-relaxed">
                           {achievement.description}
                         </p>
 

@@ -3,11 +3,13 @@ import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import GitHubSection from "@/components/GitHubSection";
-import CertificationsSection from "@/components/CertificationsSection";
+import EducationSection from "@/components/EducationSection";
 import AchievementsSection from "@/components/AchievementsSection";
-import CodolioAwardsSection from "@/components/CodolioAwardsSection";
+import CertificationsSection from "@/components/CertificationsSection";
 import CodolioActivitySection from "@/components/CodolioActivitySection";
+import GitHubSection from "@/components/GitHubSection";
+import CodolioAwardsSection from "@/components/CodolioAwardsSection";
+import ExperienceSection from "@/components/ExperienceSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import AnimatedBackground from "@/components/AnimatedBackground";
@@ -23,11 +25,13 @@ const Index = () => {
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />
-        <GitHubSection />
-        <CertificationsSection />
+        <EducationSection />
         <AchievementsSection />
-        <CodolioAwardsSection />
+        <CertificationsSection />
         <CodolioActivitySection />
+        <GitHubSection />
+        <CodolioAwardsSection />
+        <ExperienceSection />
         <ContactSection />
         <Footer />
         <PortfolioAIChatbot />

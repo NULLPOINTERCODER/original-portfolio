@@ -340,9 +340,9 @@ export const PortfolioAIChatbot: React.FC = () => {
                 <div className="relative">
                   <div className="w-10 h-10 rounded-full overflow-hidden border border-primary/40 p-0.5 bg-primary/10">
                     <img
-                      src="/hero_avatar.jpeg"
+                      src="/hero_avatar.jpeg?v=2"
                       alt="Vishal AI"
-                      className="w-full h-full object-cover rounded-full"
+                      className="w-full h-full object-cover object-[50%_22%] rounded-full"
                       onError={(e) => {
                         // fallback if image not loaded
                         (e.target as HTMLElement).style.display = "none";

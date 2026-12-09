@@ -7,9 +7,10 @@ const navLinks = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
-  { name: "GitHub", href: "#github" },
-  { name: "Certifications", href: "#certifications" },
-  { name: "Code Activity", href: "#code-activity" },
+  { name: "Education", href: "#education" },
+  { name: "Achievements", href: "#achievements" },
+  { name: "Coding", href: "#code-activity" },
+  { name: "Experience", href: "#experience" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -49,7 +50,7 @@ const Navbar = () => {
             </motion.a>
 
             {/* Desktop Navigation (Centered in a glowing pill) */}
-            <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-6 px-8 py-3 rounded-full bg-background/30 backdrop-blur-xl border border-primary/40 shadow-[0_0_20px_rgba(139,92,246,0.3)]">
+            <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-4 xl:gap-5 px-6 xl:px-8 py-3 rounded-full bg-background/30 backdrop-blur-xl border border-primary/40 shadow-[0_0_20px_rgba(139,92,246,0.3)] whitespace-nowrap">
               {navLinks.map((link) => (
                 <motion.a
                   key={link.name}

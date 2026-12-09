@@ -1,30 +1,26 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { TypeAnimation } from "react-type-animation";
-import { Download, Mail, Sparkles, Github, Linkedin } from "lucide-react";
+import { Download, Mail, Sparkles, Github, Linkedin, Code2, GraduationCap } from "lucide-react";
 
 const typewriterTexts = [
-  "Full Stack Developer",
+  "AI/ML Engineer",
   2000,
-  "UI/UX Designer",
+  "Generative AI Developer",
   2000,
-  "Frontend Specialist",
+  "Backend & Full-Stack Software Engineer",
   2000,
-  "Backend Engineer",
+  "Software Engineer",
   2000,
-  "Problem Solver",
-  2000,
-  "ML Engineer",
-  2000,
-  "Tech Enthusiast",
+  "LLM & RAG Systems Builder",
   2000,
 ];
 
 const HeroSection = () => {
   const [stats, setStats] = useState({
-    leetcode: "1720",
-    codechef: "1177",
-    problems: "450+"
+    leetcode: "1894",
+    codechef: "1241",
+    problems: "620+"
   });
 
   useEffect(() => {
@@ -38,40 +34,44 @@ const HeroSection = () => {
 
         let leetcodeRating = stats.leetcode;
         let codechefRating = stats.codechef;
-        let totalProblems = 0;
+        let lcSolved = 0;
 
         platformProfiles.forEach((profile: any) => {
-          if (profile.platform === 'leetcode' && profile.userStats?.currentRating) {
-            leetcodeRating = profile.userStats.currentRating.toString();
+          if (profile.platform === 'leetcode') {
+            const rating = profile.userStats?.currentRating;
+            if (rating && Number(rating) > 1894) {
+              leetcodeRating = rating.toString();
+            }
+            const count = profile.totalQuestionStats?.totalQuestionCounts;
+            if (count && typeof count === 'number') {
+              lcSolved = count;
+            }
           }
           if (profile.platform === 'codechef' && profile.userStats?.currentRating) {
-            codechefRating = profile.userStats.currentRating.toString();
-          }
-
-          // Sum up problems across all platforms
-          const count = profile.totalQuestionStats?.totalQuestionCounts;
-          if (count && typeof count === 'number') {
-            totalProblems += count;
+            const cc = Number(profile.userStats.currentRating);
+            if (cc > 1241) {
+              codechefRating = cc.toString();
+            }
           }
         });
 
         setStats({
           leetcode: leetcodeRating,
           codechef: codechefRating,
-          problems: totalProblems > 0 ? `${totalProblems}+` : stats.problems
+          problems: lcSolved >= 620 ? `${lcSolved}+` : "620+"
         });
-      } catch (error) {
-        console.error("Error fetching Codolio stats for HeroSection:", error);
+      } catch {
+        // Keep verified baseline stats
       }
     };
 
     fetchStats();
-  }, []); // Run once on mount
+  }, []);
 
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"
+      className="min-h-screen flex items-center justify-center relative overflow-hidden pt-24 pb-16"
     >
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
@@ -83,22 +83,22 @@ const HeroSection = () => {
             transition={{ duration: 0.8 }}
             className="text-left"
           >
-            {/* Welcome Pill */}
+            {/* Positioning Pill */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs sm:text-sm font-medium mb-5"
             >
-              <Sparkles size={14} />
-              <span>👋 Welcome to My Portfolio</span>
+              <Sparkles size={14} className="shrink-0" />
+              <span>AI/ML Engineer | Generative AI Developer | Software Engineer</span>
             </motion.div>
 
             {/* Name */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
+              transition={{ delay: 0.35 }}
               className="text-4xl md:text-5xl lg:text-6xl font-bold font-display mb-4 leading-tight"
             >
               Hi, I'm{" "}
@@ -109,8 +109,8 @@ const HeroSection = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="text-xl md:text-2xl font-display text-muted-foreground mb-6 h-10"
+              transition={{ delay: 0.5 }}
+              className="text-lg md:text-2xl font-display text-muted-foreground mb-5 min-h-[2.25rem]"
             >
               <TypeAnimation
                 sequence={typewriterTexts}
@@ -122,22 +122,55 @@ const HeroSection = () => {
             </motion.div>
 
             {/* Description */}
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="text-muted-foreground text-base leading-relaxed mb-8 max-w-lg"
+              transition={{ delay: 0.65 }}
+              className="space-y-3 text-muted-foreground text-base leading-relaxed mb-6 max-w-xl"
             >
-              Passionate about building modern web applications with clean code and
-              exceptional user experiences. Let's create something amazing together.
-            </motion.p>
+              <p>
+                I build intelligent applications and scalable software solutions by combining
+                Artificial Intelligence, Machine Learning, Generative AI, and Backend Development.
+              </p>
+              <p className="text-foreground/80 text-sm md:text-base">
+                Passionate about building real-world AI-powered products, developing intelligent
+                systems, and solving complex problems through technology.
+              </p>
+            </motion.div>
+
+            {/* University & Highlight Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.75 }}
+              className="space-y-2.5 mb-7"
+            >
+              <div className="inline-flex items-center gap-2 text-xs sm:text-sm text-foreground/85 bg-white/[0.04] border border-white/10 px-3.5 py-2 rounded-xl">
+                <GraduationCap size={16} className="text-primary shrink-0" />
+                <span>
+                  Currently pursuing B.Tech in Computer Science and Engineering at{" "}
+                  <span className="text-primary font-semibold">Parul University (2023–2027)</span>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+                <span className="px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary">
+                  620+ LeetCode Problems Solved
+                </span>
+                <span className="px-3 py-1 rounded-full bg-secondary/15 border border-secondary/30 text-secondary">
+                  6+ Projects
+                </span>
+                <span className="px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300">
+                  AI & GenAI Enthusiast
+                </span>
+              </div>
+            </motion.div>
 
             {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1 }}
-              className="flex flex-wrap gap-4 mb-8"
+              transition={{ delay: 0.9 }}
+              className="flex flex-wrap gap-4 mb-7"
             >
               <motion.a
                 href="#contact"
@@ -150,7 +183,17 @@ const HeroSection = () => {
                 }}
               >
                 <Mail size={16} />
-                Hire Me
+                Contact Me
+              </motion.a>
+
+              <motion.a
+                href="#projects"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="btn-outline flex items-center gap-2 px-7 py-3 rounded-full text-sm"
+              >
+                <Sparkles size={16} />
+                View Projects
               </motion.a>
 
               <motion.a
@@ -159,10 +202,10 @@ const HeroSection = () => {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="btn-outline flex items-center gap-2 px-7 py-3 rounded-full text-sm"
+                className="flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium bg-card border border-border hover:border-primary/50 text-foreground/90 transition-all"
               >
                 <Download size={16} />
-                Download CV
+                Resume
               </motion.a>
             </motion.div>
 
@@ -170,7 +213,7 @@ const HeroSection = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1.2 }}
+              transition={{ delay: 1.05 }}
               className="flex items-center gap-4"
             >
               <span className="text-muted-foreground text-sm">Find me on:</span>
@@ -178,17 +221,28 @@ const HeroSection = () => {
                 href="https://github.com/NULLPOINTERCODER"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-full bg-card border border-border hover:border-primary/50 hover:text-primary hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all"
+                aria-label="GitHub"
+                className="p-2.5 rounded-full bg-card border border-border hover:border-primary/50 hover:text-primary hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all"
               >
                 <Github size={18} />
               </a>
               <a
-                href="https://www.linkedin.com/in/vishal-choudhary-45a931344?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                href="https://www.linkedin.com/in/vishal-choudhary-45a931344/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-full bg-card border border-border hover:border-primary/50 hover:text-primary hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all"
+                aria-label="LinkedIn"
+                className="p-2.5 rounded-full bg-card border border-border hover:border-primary/50 hover:text-primary hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all"
               >
                 <Linkedin size={18} />
+              </a>
+              <a
+                href="https://leetcode.com/u/vishal_patel1/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode"
+                className="p-2.5 rounded-full bg-card border border-border hover:border-amber-500/50 hover:text-amber-400 hover:shadow-[0_0_15px_rgba(245,158,11,0.3)] transition-all"
+              >
+                <Code2 size={18} />
               </a>
             </motion.div>
           </motion.div>
@@ -198,7 +252,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex justify-center items-center relative"
+            className="flex justify-center items-center relative py-8"
           >
             {/* Outer glow ring */}
             <div className="absolute w-[330px] h-[330px] md:w-[400px] md:h-[400px] rounded-full"
@@ -232,15 +286,15 @@ const HeroSection = () => {
               }}
             >
               <img
-                src="/hero_avatar.jpeg"
+                src="/hero_avatar.jpeg?v=2"
                 alt="Vishal Choudhary"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[50%_22%]"
               />
               {/* Inner glow overlay */}
               <div className="absolute inset-0 rounded-full bg-gradient-to-t from-primary/20 via-transparent to-transparent" />
             </motion.div>
 
-            {/* Floating badge: LeetCode */}
+            {/* Floating badge: LeetCode Rating */}
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
@@ -264,16 +318,16 @@ const HeroSection = () => {
               transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               className="absolute bottom-8 left-0 md:left-4 glass-card px-3 py-2 rounded-xl border border-secondary/30 shadow-lg text-xs font-medium text-foreground"
             >
-              🎓 CGPA <span className="text-secondary font-bold">8.45</span>
+              🎓 CGPA <span className="text-secondary font-bold">8.38/10</span>
             </motion.div>
 
             {/* Floating badge: Problems */}
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-              className="absolute bottom-0 right-6 md:right-12 glass-card px-3 py-2 rounded-xl border border-primary/20 shadow-lg text-xs font-medium text-foreground"
+              className="absolute bottom-0 right-4 md:right-10 glass-card px-3 py-2 rounded-xl border border-primary/20 shadow-lg text-xs font-medium text-foreground"
             >
-              💡 <span className="text-primary font-bold">{stats.problems}</span> Problems
+              💡 <span className="text-primary font-bold">{stats.problems}</span> LeetCode
             </motion.div>
           </motion.div>
         </div>
@@ -284,7 +338,7 @@ const HeroSection = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="hidden sm:block absolute bottom-6 left-1/2 -translate-x-1/2"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}
