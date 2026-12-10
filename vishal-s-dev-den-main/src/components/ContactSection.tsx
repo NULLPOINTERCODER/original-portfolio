@@ -13,6 +13,9 @@ import {
   Copy,
   Check,
   MessageSquare,
+  CheckCircle2,
+  ExternalLink,
+  AlertCircle,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -52,6 +55,13 @@ const professionalLinks = [
   },
 ];
 
+interface SubmitFeedback {
+  type: "success" | "fallback";
+  text: string;
+  gmailUrl?: string;
+  mailtoUrl?: string;
+}
+
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -65,6 +75,7 @@ const ContactSection = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [feedback, setFeedback] = useState<SubmitFeedback | null>(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -80,25 +91,115 @@ const ContactSection = () => {
     }
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
+  const buildFallbackUrls = (data: typeof formData) => {
+    const subj = encodeURIComponent(data.subject.trim() || `Portfolio Inquiry from ${data.name}`);
+    const body = encodeURIComponent(
+      `Hi Vishal,\n\nName: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
+    );
+    return {
+      gmailUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${subj}&body=${body}`,
+      mailtoUrl: `mailto:${CONTACT_EMAIL}?subject=${subj}&body=${body}`,
+    };
+  };
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setFeedback(null);
 
-    const subject = encodeURIComponent(
-      formData.subject.trim() || `Portfolio Inquiry from ${formData.name}`
-    );
-    const body = encodeURIComponent(
-      `Hi Vishal,\n\nName: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      subject: formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim()}`,
+      message: formData.message.trim(),
+    };
+    const { gmailUrl, mailtoUrl } = buildFallbackUrls(formData);
 
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    // 1. Try server-side /api/contact (Resend / Web3Forms if configured on Vercel)
+    try {
+      const apiRes = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (apiRes.ok) {
+        const apiData = await apiRes.json();
+        if (apiData?.success) {
+          setFeedback({
+            type: "success",
+            text: `Your message has been sent directly to ${CONTACT_EMAIL}.`,
+          });
+          toast({
+            title: "Email sent!",
+            description: "Your message was delivered successfully.",
+          });
+          setFormData({ name: "", email: "", subject: "", message: "" });
+          setIsSubmitting(false);
+          return;
+        }
+      }
+    } catch {
+      // Fall through to FormSubmit AJAX
+    }
+
+    // 2. Send directly via FormSubmit AJAX (no desktop mail client required)
+    try {
+      const fsRes = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          _subject: payload.subject,
+          message: payload.message,
+          _replyto: payload.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+
+      const fsData = await fsRes.json();
+      const isSuccess = fsRes.ok && (fsData?.success === true || fsData?.success === "true");
+
+      if (isSuccess) {
+        setFeedback({
+          type: "success",
+          text: `Message sent directly to ${CONTACT_EMAIL}! Thank you for reaching out.`,
+        });
+        toast({
+          title: "Email sent!",
+          description: "Your message was delivered directly to Vishal's inbox.",
+        });
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        setIsSubmitting(false);
+        return;
+      }
+
+      // If FormSubmit needs one-time inbox activation or rejects, show direct Gmail Web / Mailto options
+      setFeedback({
+        type: "fallback",
+        text:
+          fsData?.message ||
+          "Direct email delivery requires one-time activation in Vishal's inbox. You can send right now via Gmail Web or your mail app:",
+        gmailUrl,
+        mailtoUrl,
+      });
+    } catch {
+      setFeedback({
+        type: "fallback",
+        text: "Could not reach the email relay from this network. Send directly using Gmail Web or your mail app:",
+        gmailUrl,
+        mailtoUrl,
+      });
+    }
 
     toast({
-      title: "Opening your email client",
-      description: `Composing message to ${CONTACT_EMAIL}.`,
+      title: "Ready to send via Gmail",
+      description: "Click 'Open in Gmail' below the form to send immediately.",
     });
-
-    setFormData({ name: "", email: "", subject: "", message: "" });
     setIsSubmitting(false);
   };
 
@@ -299,7 +400,7 @@ const ContactSection = () => {
                   className="w-full btn-primary flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <Send size={17} />
-                  {isSubmitting ? "Opening..." : "Send via Email"}
+                  {isSubmitting ? "Sending..." : "Send via Email"}
                 </motion.button>
 
                 <motion.button
@@ -313,6 +414,50 @@ const ContactSection = () => {
                   Send via WhatsApp
                 </motion.button>
               </div>
+
+              {feedback && (
+                <div
+                  className={`p-4 rounded-xl border text-xs sm:text-sm space-y-3 ${
+                    feedback.type === "success"
+                      ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                      : "bg-primary/10 border-primary/30 text-foreground/90"
+                  }`}
+                >
+                  <div className="flex items-start gap-2">
+                    {feedback.type === "success" ? (
+                      <CheckCircle2 size={16} className="text-emerald-400 mt-0.5 shrink-0" />
+                    ) : (
+                      <AlertCircle size={16} className="text-primary mt-0.5 shrink-0" />
+                    )}
+                    <span>{feedback.text}</span>
+                  </div>
+
+                  {feedback.type === "fallback" && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {feedback.gmailUrl && (
+                        <a
+                          href={feedback.gmailUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity"
+                        >
+                          <ExternalLink size={13} />
+                          Open in Gmail
+                        </a>
+                      )}
+                      {feedback.mailtoUrl && (
+                        <a
+                          href={feedback.mailtoUrl}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-card border border-border text-xs font-medium text-foreground hover:border-primary/40 transition-colors"
+                        >
+                          <Mail size={13} />
+                          Open Mail App
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </form>
           </motion.div>
         </div>
