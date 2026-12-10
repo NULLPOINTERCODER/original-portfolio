@@ -112,7 +112,7 @@ export const personalInfo: PersonalInfo = {
     github: "https://github.com/NULLPOINTERCODER",
     leetcode: "https://leetcode.com/u/vishal_patel1/",
     portfolio: "https://original-portfolio-rouge.vercel.app/",
-    resumeUrl: "https://drive.google.com/file/d/16ptIYRLHJXm-wGDxf9CepucBl5ZaHYJG/view?usp=drivesdk",
+    resumeUrl: "/Vishal_Choudhary_Resume.pdf",
   },
   stats: {
     leetcodeRating: "1894",
