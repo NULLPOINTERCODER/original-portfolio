@@ -142,26 +142,24 @@ const ContactSection = () => {
       // Fall through to FormSubmit AJAX
     }
 
-    // 2. Send directly via FormSubmit AJAX (no desktop mail client required)
+    // 2. Send directly via FormSubmit AJAX using clean FormData (no desktop mail client required)
     try {
+      const formBody = new FormData();
+      formBody.append("name", payload.name);
+      formBody.append("email", payload.email);
+      formBody.append("_subject", payload.subject);
+      formBody.append("message", payload.message);
+      formBody.append("_captcha", "false");
+
       const fsRes = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          _subject: payload.subject,
-          message: payload.message,
-          _replyto: payload.email,
-          _template: "table",
-          _captcha: "false",
-        }),
+        body: formBody,
       });
 
-      const fsData = await fsRes.json();
+      const fsData = await fsRes.json().catch(() => null);
       const isSuccess = fsRes.ok && (fsData?.success === true || fsData?.success === "true");
 
       if (isSuccess) {
@@ -178,19 +176,22 @@ const ContactSection = () => {
         return;
       }
 
-      // If FormSubmit needs one-time inbox activation or rejects, show direct Gmail Web / Mailto options
+      const needsActivation =
+        typeof fsData?.message === "string" &&
+        fsData.message.toLowerCase().includes("activat");
+
       setFeedback({
         type: "fallback",
-        text:
-          fsData?.message ||
-          "Direct email delivery requires one-time activation in Vishal's inbox. You can send right now via Gmail Web or your mail app:",
+        text: needsActivation
+          ? "Direct form relay is awaiting first-time inbox activation. Send your message right now using Gmail Web or your Mail App:"
+          : `Click below to send your pre-filled message directly to ${CONTACT_EMAIL} via Gmail Web or your Mail App:`,
         gmailUrl,
         mailtoUrl,
       });
     } catch {
       setFeedback({
         type: "fallback",
-        text: "Could not reach the email relay from this network. Send directly using Gmail Web or your mail app:",
+        text: `Click below to send your pre-filled message directly to ${CONTACT_EMAIL} via Gmail Web or your Mail App:`,
         gmailUrl,
         mailtoUrl,
       });
