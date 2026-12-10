@@ -135,6 +135,19 @@ const ContactSection = () => {
     const { gmailUrl, mailtoUrl } = buildFallbackUrls(formData);
     const web3FormsKey = (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY?.trim();
 
+    const markEmailSent = () => {
+      setFeedback({
+        type: "success",
+        text: "Message is directly sended",
+      });
+      toast({
+        title: "Email sent!",
+        description: "Message is directly sended",
+      });
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setIsSubmitting(false);
+    };
+
     // 1. Direct Web3Forms client-side delivery if VITE_WEB3FORMS_ACCESS_KEY is configured (< 500ms)
     if (web3FormsKey) {
       try {
@@ -153,13 +166,7 @@ const ContactSection = () => {
         });
         const w3Data = await w3Res.json().catch(() => null);
         if (w3Res.ok && w3Data?.success) {
-          setFeedback({
-            type: "success",
-            text: `Message sent to ${CONTACT_EMAIL}! Thank you for reaching out.`,
-          });
-          toast({ title: "Email sent!", description: "Your message was delivered successfully." });
-          setFormData({ name: "", email: "", subject: "", message: "" });
-          setIsSubmitting(false);
+          markEmailSent();
           return;
         }
       } catch {
@@ -178,16 +185,7 @@ const ContactSection = () => {
         if (apiRes.ok) {
           const apiData = await apiRes.json();
           if (apiData?.success) {
-            setFeedback({
-              type: "success",
-              text: `Message sent directly to ${CONTACT_EMAIL}! Thank you for reaching out.`,
-            });
-            toast({
-              title: "Email sent!",
-              description: "Your message was delivered directly to Vishal's inbox.",
-            });
-            setFormData({ name: "", email: "", subject: "", message: "" });
-            setIsSubmitting(false);
+            markEmailSent();
             return;
           }
         }
@@ -230,16 +228,7 @@ const ContactSection = () => {
         (fsData?.success === true || fsData?.success === "true");
 
       if (isSuccess) {
-        setFeedback({
-          type: "success",
-          text: `Message sent directly to ${CONTACT_EMAIL}! Thank you for reaching out.`,
-        });
-        toast({
-          title: "Email sent!",
-          description: "Your message was delivered directly to Vishal's inbox.",
-        });
-        setFormData({ name: "", email: "", subject: "", message: "" });
-        setIsSubmitting(false);
+        markEmailSent();
         return;
       }
 
