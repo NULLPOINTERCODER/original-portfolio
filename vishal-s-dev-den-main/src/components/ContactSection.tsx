@@ -160,7 +160,13 @@ const ContactSection = () => {
       });
 
       const fsData = await fsRes.json().catch(() => null);
-      const isSuccess = fsRes.ok && (fsData?.success === true || fsData?.success === "true");
+      const needsActivation =
+        typeof fsData?.message === "string" &&
+        fsData.message.toLowerCase().includes("activat");
+      const isSuccess =
+        !needsActivation &&
+        fsRes.ok &&
+        (fsData?.success === true || fsData?.success === "true");
 
       if (isSuccess) {
         setFeedback({
@@ -176,14 +182,10 @@ const ContactSection = () => {
         return;
       }
 
-      const needsActivation =
-        typeof fsData?.message === "string" &&
-        fsData.message.toLowerCase().includes("activat");
-
       setFeedback({
         type: "fallback",
         text: needsActivation
-          ? "Direct form relay is awaiting first-time inbox activation. Send your message right now using Gmail Web or your Mail App:"
+          ? `FormSubmit sent a one-time 'Activate Form' link to ${CONTACT_EMAIL} (check Inbox/Spam and click Activate once). You can also send your message immediately via Gmail Web:`
           : `Click below to send your pre-filled message directly to ${CONTACT_EMAIL} via Gmail Web or your Mail App:`,
         gmailUrl,
         mailtoUrl,
