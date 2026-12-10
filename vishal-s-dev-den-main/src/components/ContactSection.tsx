@@ -1,5 +1,5 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   Mail,
   MapPin,
@@ -76,6 +76,25 @@ const ContactSection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState<SubmitFeedback | null>(null);
+  const [serverMailReady, setServerMailReady] = useState<boolean>(false);
+
+  // Preflight check in background so clicking Send has 0ms wasted cold-start latency
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/contact")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.configured) {
+          setServerMailReady(true);
+        }
+      })
+      .catch(() => {
+        // Local Vite dev or offline — skip server relay
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -110,46 +129,85 @@ const ContactSection = () => {
     const payload = {
       name: formData.name.trim(),
       email: formData.email.trim(),
-      subject: formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim()}`,
+      subject: formData.subject.trim() || `New Portfolio Message from ${formData.name.trim()}`,
       message: formData.message.trim(),
     };
     const { gmailUrl, mailtoUrl } = buildFallbackUrls(formData);
+    const web3FormsKey = (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY?.trim();
 
-    // 1. Try server-side /api/contact (Resend / Web3Forms if configured on Vercel)
-    try {
-      const apiRes = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (apiRes.ok) {
-        const apiData = await apiRes.json();
-        if (apiData?.success) {
+    // 1. Direct Web3Forms client-side delivery if VITE_WEB3FORMS_ACCESS_KEY is configured (< 500ms)
+    if (web3FormsKey) {
+      try {
+        const w3Res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            name: payload.name,
+            email: payload.email,
+            subject: payload.subject,
+            message: payload.message,
+            from_name: "Vishal Portfolio Contact",
+            replyto: payload.email,
+          }),
+        });
+        const w3Data = await w3Res.json().catch(() => null);
+        if (w3Res.ok && w3Data?.success) {
           setFeedback({
             type: "success",
-            text: `Your message has been sent directly to ${CONTACT_EMAIL}.`,
+            text: `Message sent to ${CONTACT_EMAIL}! Thank you for reaching out.`,
           });
-          toast({
-            title: "Email sent!",
-            description: "Your message was delivered successfully.",
-          });
+          toast({ title: "Email sent!", description: "Your message was delivered successfully." });
           setFormData({ name: "", email: "", subject: "", message: "" });
           setIsSubmitting(false);
           return;
         }
+      } catch {
+        // Fall through to next available channel
       }
-    } catch {
-      // Fall through to FormSubmit AJAX
     }
 
-    // 2. Send directly via FormSubmit AJAX using clean FormData (no desktop mail client required)
+    // 2. Server-side /api/contact (only called if preflight confirmed configured)
+    if (serverMailReady) {
+      try {
+        const apiRes = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (apiRes.ok) {
+          const apiData = await apiRes.json();
+          if (apiData?.success) {
+            setFeedback({
+              type: "success",
+              text: `Message sent directly to ${CONTACT_EMAIL}! Thank you for reaching out.`,
+            });
+            toast({
+              title: "Email sent!",
+              description: "Your message was delivered directly to Vishal's inbox.",
+            });
+            setFormData({ name: "", email: "", subject: "", message: "" });
+            setIsSubmitting(false);
+            return;
+          }
+        }
+      } catch {
+        // Fall through to FormSubmit
+      }
+    }
+
+    // 3. Direct FormSubmit AJAX with AbortController timeout (no redundant server hop)
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
       const formBody = new FormData();
       formBody.append("name", payload.name);
       formBody.append("email", payload.email);
       formBody.append("_subject", payload.subject);
       formBody.append("message", payload.message);
       formBody.append("_captcha", "false");
+      formBody.append("_template", "basic");
 
       const fsRes = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
         method: "POST",
@@ -157,7 +215,10 @@ const ContactSection = () => {
           Accept: "application/json",
         },
         body: formBody,
+        signal: controller.signal,
       });
+
+      clearTimeout(timeoutId);
 
       const fsData = await fsRes.json().catch(() => null);
       const needsActivation =
